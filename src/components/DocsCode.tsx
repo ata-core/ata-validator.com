@@ -28,7 +28,7 @@ interface Token { text: string; color: string }
 function tokenizeJS(code: string): Token[] {
   const tokens: Token[] = []
   const keywords = /^(const|let|var|function|return|if|else|for|while|new|import|export|from|require|class|extends|typeof|instanceof|true|false|null|undefined|async|await|try|catch|throw)\b/
-  const re = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\/\/.*$)|(\/\*[\s\S]*?\*\/)|(\d+\.?\d*)|([a-zA-Z_$][\w$]*)|([{}()\[\];:,.])|(\s+)|(=>|\.\.\.|\?\.|&&|\|\||[+\-*/%=<>!&|^~?]+)|(.)/gm
+  const re = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\/\/.*$)|(\/\*[\s\S]*?\*\/)|(\d+\.?\d*)|([a-zA-Z_$][\w$]*)|([{}()[\];:,.])|(\s+)|(=>|\.\.\.|\?\.|&&|\|\||[+\-*/%=<>!&|^~?]+)|(.)/gm
   let m: RegExpExecArray | null
   while ((m = re.exec(code)) !== null) {
     const [, str, lineComment, blockComment, num, ident, punct, ws, op, other] = m

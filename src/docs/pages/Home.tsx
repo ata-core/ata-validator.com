@@ -72,20 +72,25 @@ const COST = [
 // Read live from the two OpenSSF services, so the page never states a level or a
 // score they no longer report. Until they answer, or if they do not, the row
 // names the check and links to it without a figure.
-function useLive<T>(url: string, pick: (j: any) => T | undefined): T | undefined {
+function useLive<T>(url: string, pick: (j: unknown) => T | undefined): T | undefined {
   const [v, setV] = useState<T | undefined>(undefined)
   useEffect(() => {
     if (typeof fetch !== 'function') return
     let alive = true
     fetch(url).then((r) => (r.ok ? r.json() : null)).then((j) => { if (alive && j) setV(pick(j)) }).catch(() => {})
     return () => { alive = false }
-  }, [url])
+  }, [url, pick])
   return v
 }
 
+const badgeLevel = (j: unknown) =>
+  j && typeof j === 'object' && 'badge_level' in j && typeof j.badge_level === 'string' ? j.badge_level : undefined
+const scoreValue = (j: unknown) =>
+  j && typeof j === 'object' && 'score' in j && typeof j.score === 'number' ? j.score : undefined
+
 export default function Home() {
-  const level = useLive<string>('https://www.bestpractices.dev/projects/15196.json', (j) => j && j.badge_level)
-  const score = useLive<number>('https://api.scorecard.dev/projects/github.com/ata-core/ata-validator', (j) => j && j.score)
+  const level = useLive<string>('https://www.bestpractices.dev/projects/15196.json', badgeLevel)
+  const score = useLive<number>('https://api.scorecard.dev/projects/github.com/ata-core/ata-validator', scoreValue)
   return (
     <>
       <header className="dx-hero">

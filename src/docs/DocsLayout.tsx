@@ -30,7 +30,7 @@ const slugify = (s: string) =>
 
 export default function DocsLayout() {
   const location = useLocation()
-  const isHome = location.pathname === '/' || location.pathname === ''
+  const isHome = location.pathname.replace(/\/$/, '') === '/overview'
   const slug = isHome ? '/' : location.pathname.replace(/^\/docs\/?/, '').replace(/\/$/, '')
   const index = DOC_CHAIN.findIndex((p) => p.slug === slug)
   const prev = index > 0 ? DOC_CHAIN[index - 1] : null
@@ -121,7 +121,7 @@ export default function DocsLayout() {
             <ul>
               <li>
                 <Link
-                  to="/"
+                  to="/overview"
                   className={isHome ? 'active' : undefined}
                   onClick={() => setNavOpen(false)}
                 >

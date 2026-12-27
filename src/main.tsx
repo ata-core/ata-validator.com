@@ -1,3 +1,4 @@
+import Landing from './landing/Landing'
 import { StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
@@ -32,7 +33,8 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<DocsLayout />}>
+        <Route path="/" element={<Landing />} />
+        <Route path="/overview" element={<DocsLayout />}>
           <Route index element={<Home />} />
         </Route>
         <Route path="/playground" element={<Suspense fallback={null}><Playground /></Suspense>} />

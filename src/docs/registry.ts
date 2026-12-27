@@ -173,7 +173,7 @@ export const DOC_PAGES: DocPage[] = [
 export const DOC_GROUPS = ['Getting started', 'Guides', 'Reference', 'Integrations', 'Ecosystem']
 
 export const docHref = (slug: string) =>
-  slug === '/' ? '/' : slug ? `/docs/${slug}` : '/docs'
+  slug === '/' ? '/overview' : slug ? `/docs/${slug}` : '/docs'
 
 // Order of the previous/next chain across the whole site.
 export const DOC_CHAIN: DocPage[] = [HOME_PAGE, ...DOC_PAGES]

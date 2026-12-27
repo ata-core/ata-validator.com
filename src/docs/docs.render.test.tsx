@@ -54,7 +54,7 @@ const renderAt = (slug: string) =>
   renderToStaticMarkup(
     <MemoryRouter initialEntries={[docHref(slug)]}>
       <Routes>
-        <Route path="/" element={<DocsLayout />}>
+        <Route path="/overview" element={<DocsLayout />}>
           <Route index element={<Home />} />
         </Route>
         <Route path="/docs" element={<DocsLayout />}>
@@ -96,7 +96,7 @@ describe('documentation shell', () => {
     expect(html).toContain('Next')
   })
 
-  test('the front page renders inside the shell and starts the chain', () => {
+  test('the overview renders inside the shell and starts the chain', () => {
     const html = renderAt('/')
     expect(html).toContain('dx-article-home')
     expect(html).toContain('dx-sidebar')
