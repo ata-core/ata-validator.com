@@ -30,8 +30,8 @@ export default function Installation() {
         setup, with the same counts as the native one. The buffer and parallel APIs
         (<code>isValid</code> on raw buffers, <code>countValid</code>, <code>batchIsValid</code>,{' '}
         <code>validateAndParse</code>) work without the addon too, answering through the same
-        checks as <code>isValidJSON()</code>, slower than the addon: 177 ns against 92 for a
-        small document on Node 25. In a browser, which has no <code>Buffer</code>, they throw
+        checks as <code>isValidJSON()</code>, slower than the addon: 159 ns against 112 for a
+        50 byte document on Node 25. In a browser, which has no <code>Buffer</code>, they throw
         and name the methods to use instead.
       </p>
 

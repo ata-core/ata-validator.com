@@ -124,8 +124,8 @@ const v = new Validator(schema, { coerceTypes: true })`}</DocsCode>
       </table>
       <p className="dx-note">
         These four use the native engine where it is installed. Without it they answer
-        through the JavaScript engine with the same result, slower: a small document takes
-        177 ns instead of 92 on Node 25. In a browser, which has no <code>Buffer</code>, they
+        through the JavaScript engine with the same result, slower: a 50 byte document takes
+        159 ns instead of 112 on Node 25. In a browser, which has no <code>Buffer</code>, they
         throw and name the methods to use instead.
       </p>
 
